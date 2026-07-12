@@ -1,10 +1,10 @@
-import { FiAward, FiStar, FiTrendingUp, FiCpu } from "react-icons/fi";
+import { FiAward, FiStar, FiTrendingUp, FiCpu, FiCode } from "react-icons/fi";
 
 const achievements = [
   {
     id: 1,
-    title: "LeetCode Knight (Rating: 2071)",
-    description: "Knight Badge holder with a peak contest rating of 2071, ranking in the top tiers globally.",
+    title: "LeetCode Knight (Rating: 2085)",
+    description: "Knight Badge holder with a peak contest rating of 2085, ranking in the top tiers globally.",
     icon: FiStar,
     color: "text-yellow-500",
     bg: "bg-yellow-500/10"
@@ -40,6 +40,22 @@ const achievements = [
     icon: FiStar,
     color: "text-cyan-400",
     bg: "bg-cyan-500/10"
+  },
+  {
+    id: 6,
+    title: "Codechef Peak Rating: 1716 (3★)",
+    description: "Reached a 3-star rating on Codechef with a peak contest rating of 1716.",
+    icon: FiCode,
+    color: "text-orange-400",
+    bg: "bg-orange-500/10"
+  },
+  {
+    id: 7,
+    title: "Codeforces Peak Rating: 1135",
+    description: "Newbie-tier peak rating of 1135 on Codeforces across rated rounds.",
+    icon: FiCode,
+    color: "text-rose-400",
+    bg: "bg-rose-500/10"
   }
 ];
 

@@ -34,7 +34,7 @@ export default function HeroWidget() {
         </div>
         
         <p className="text-white/70 text-sm leading-relaxed mt-2 max-w-md">
-          Crafting intelligent digital systems. I blend machine learning precision with robust backend architecture to build scalable, high-performance applications.
+          Building intelligent systems at the edge — from sub-1-GFLOP drone object detection to full-stack AI platforms — blending machine learning precision with robust backend architecture.
         </p>
 
         <div className="flex items-center gap-4 mt-6">

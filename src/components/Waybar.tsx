@@ -4,7 +4,28 @@ import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useDesktopStore } from "@/store/useDesktopStore";
 import { SiArchlinux, SiGithub } from "react-icons/si";
-import { FiWifi, FiBattery, FiBatteryCharging, FiPower, FiClock, FiImage } from "react-icons/fi";
+import { FiPower, FiClock, FiImage } from "react-icons/fi";
+import {
+  FaWifi, FaLock, FaVolumeHigh, FaVolumeLow, FaVolumeOff, FaVolumeXmark,
+  FaBatteryFull, FaBatteryThreeQuarters, FaBatteryHalf, FaBatteryQuarter, FaBatteryEmpty, FaBolt
+} from "react-icons/fa6";
+
+function VolumeIcon({ isMuted, volume, className }: { isMuted: boolean; volume: number; className?: string }) {
+  if (isMuted || volume === 0) return <FaVolumeXmark className={className} />;
+  if (volume < 33) return <FaVolumeOff className={className} />;
+  if (volume < 66) return <FaVolumeLow className={className} />;
+  return <FaVolumeHigh className={className} />;
+}
+
+function BatteryIcon({ level, charging, className }: { level: number | null; charging: boolean; className?: string }) {
+  if (level === null) return <FaBatteryFull className={`${className} opacity-40`} />;
+  if (charging) return <FaBolt className={className} />;
+  if (level >= 87) return <FaBatteryFull className={className} />;
+  if (level >= 62) return <FaBatteryThreeQuarters className={className} />;
+  if (level >= 37) return <FaBatteryHalf className={className} />;
+  if (level >= 12) return <FaBatteryQuarter className={className} />;
+  return <FaBatteryEmpty className={className} />;
+}
 
 export default function Waybar() {
   const { activeWorkspace, setActiveWorkspace, wallpaper, setWallpaper, windows, focusedWindow } = useDesktopStore();
@@ -127,11 +148,17 @@ export default function Waybar() {
   }, []);
 
   useEffect(() => {
+    let battery: any;
+    let updateBattery: () => void;
+
     const fetchBattery = async () => {
       try {
+        // Battery Status API — supported in Chromium (Chrome/Edge/Brave) on Windows,
+        // macOS and Linux alike. Firefox and Safari removed it entirely for privacy
+        // reasons, so there's no real percentage to report there.
         if ('getBattery' in navigator) {
-          const battery = await (navigator as any).getBattery();
-          const updateBattery = () => {
+          battery = await (navigator as any).getBattery();
+          updateBattery = () => {
             setBatteryLevel(Math.round(battery.level * 100));
             setIsCharging(battery.charging);
           };
@@ -139,17 +166,22 @@ export default function Waybar() {
           battery.addEventListener('levelchange', updateBattery);
           battery.addEventListener('chargingchange', updateBattery);
         } else {
-          // Fallback for browsers/OS that don't support getBattery (like some Arch configs or Safari/Firefox)
-          setBatteryLevel(100);
-          setIsCharging(true);
+          setBatteryLevel(null);
+          setIsCharging(false);
         }
       } catch (e) {
-        console.error("Battery API error:", e);
-        setBatteryLevel(100);
-        setIsCharging(true);
+        setBatteryLevel(null);
+        setIsCharging(false);
       }
     };
     fetchBattery();
+
+    return () => {
+      if (battery && updateBattery) {
+        battery.removeEventListener('levelchange', updateBattery);
+        battery.removeEventListener('chargingchange', updateBattery);
+      }
+    };
   }, []);
 
   return (
@@ -248,11 +280,13 @@ export default function Waybar() {
 
         {/* Volume Indicator */}
         <div ref={volumeRef} className="relative flex items-center">
-          <button 
+          <button
+            type="button"
+            title="Volume"
             onClick={() => setShowVolumePopup(!showVolumePopup)}
             className={`p-1 rounded-full transition-colors flex items-center cursor-pointer ${showVolumePopup ? 'bg-white/20 text-[#00f2ff]' : 'hover:bg-white/10 text-cyan-400'}`}
           >
-            <span className="text-[12px]">{isMuted ? "🔇" : volume === 0 ? "🔇" : volume < 33 ? "🔈" : volume < 66 ? "🔉" : "🔊"}</span>
+            <VolumeIcon isMuted={isMuted} volume={volume} className="text-[12px]" />
           </button>
           
           <AnimatePresence>
@@ -301,11 +335,13 @@ export default function Waybar() {
 
                 {/* Slider */}
                 <div className="flex items-center gap-3 mb-3">
-                  <button 
-                    onClick={() => setIsMuted(!isMuted)} 
+                  <button
+                    type="button"
+                    title="Mute"
+                    onClick={() => setIsMuted(!isMuted)}
                     className="text-sm opacity-80 hover:opacity-100 transition-opacity"
                   >
-                    {isMuted ? "🔇" : volume === 0 ? "🔇" : volume < 33 ? "🔈" : volume < 66 ? "🔉" : "🔊"}
+                    <VolumeIcon isMuted={isMuted} volume={volume} />
                   </button>
                   <input 
                     type="range" 
@@ -356,7 +392,7 @@ export default function Waybar() {
             onClick={() => setShowWifi(!showWifi)}
             className={`p-1 rounded-full transition-colors flex items-center cursor-pointer ${showWifi ? 'bg-white/20 text-[#00f2ff]' : 'hover:bg-white/10 text-cyan-400'}`}
           >
-            <FiWifi className="text-[12px]" />
+            <FaWifi className="text-[12px]" />
           </div>
 
           <AnimatePresence>
@@ -376,9 +412,9 @@ export default function Waybar() {
                 <div className="px-3 py-0.5 text-white/45 text-[9px] font-semibold tracking-wider uppercase mb-0.5">Preferred</div>
                 <div className="px-1.5">
                   <div className="flex items-center gap-2 px-2 py-1 rounded-md bg-blue-500 text-white cursor-pointer">
-                    <FiWifi className="text-xs" />
+                    <FaWifi className="text-xs" />
                     <span className="flex-1 truncate">Office250</span>
-                    <span className="text-[8px]">🔒</span>
+                    <FaLock className="text-[9px]" />
                   </div>
                 </div>
 
@@ -386,9 +422,9 @@ export default function Waybar() {
                 <div className="px-1.5 max-h-28 overflow-y-auto">
                   {wifiNetworks.map(net => (
                     <div key={net.name} className="flex items-center gap-2 px-2 py-1 rounded-md hover:bg-white/5 cursor-pointer">
-                      <FiWifi className="text-xs opacity-70" />
+                      <FaWifi className="text-xs opacity-70" />
                       <span className="flex-1 truncate">{net.name}</span>
-                      {net.locked && <span className="text-[8px] opacity-60">🔒</span>}
+                      {net.locked && <FaLock className="text-[9px] opacity-60" />}
                     </div>
                   ))}
                 </div>
@@ -401,11 +437,7 @@ export default function Waybar() {
         <div className="relative flex items-center" onMouseEnter={() => setShowBattery(true)} onMouseLeave={() => setShowBattery(false)}>
           <div className="flex items-center gap-1 cursor-pointer hover:bg-white/10 px-2 py-0.5 rounded-full transition-colors text-green-400 font-bold text-[10px]">
             {batteryLevel !== null && <span>{batteryLevel}%</span>}
-            {isCharging ? (
-              <FiBatteryCharging className="text-[12px] animate-pulse" />
-            ) : (
-              <FiBattery className="text-[12px]" />
-            )}
+            <BatteryIcon level={batteryLevel} charging={isCharging} className={isCharging ? "text-[12px] animate-pulse" : "text-[12px]"} />
           </div>
           <AnimatePresence>
             {showBattery && (
@@ -416,10 +448,10 @@ export default function Waybar() {
               >
                 <div className="px-3 py-0.5 flex items-center justify-between mb-1 border-b border-white/10 pb-1.5">
                   <span className="font-semibold text-white/50">Battery Status</span>
-                  <span className="font-bold text-white">{batteryLevel !== null ? `${batteryLevel}%` : '100%'}</span>
+                  <span className="font-bold text-white">{batteryLevel !== null ? `${batteryLevel}%` : 'Unavailable'}</span>
                 </div>
                 <div className="px-3 py-0.5 text-white/70 text-[10px]">
-                  Source: {isCharging ? 'Power Adapter' : 'Battery'}
+                  {batteryLevel !== null ? `Source: ${isCharging ? 'Power Adapter' : 'Battery'}` : "Browser doesn't expose battery status"}
                 </div>
               </motion.div>
             )}

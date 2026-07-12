@@ -3,12 +3,21 @@
 import { motion } from "framer-motion";
 import { useDesktopStore } from "@/store/useDesktopStore";
 import { FcFolder } from "react-icons/fc";
-import { FiFileText } from "react-icons/fi";
+import { FiFileText, FiUser } from "react-icons/fi";
+
+function DesktopFileIcon({ label, labelColor, icon, iconColor }: { label: string; labelColor: string; icon: React.ReactNode; iconColor: string }) {
+  return (
+    <div className="w-12 h-12 bg-[#2d2d2d] rounded-lg shadow-sm border border-white/10 flex flex-col items-center justify-center overflow-hidden relative">
+      <div className={`absolute top-0 w-full h-3 ${labelColor} flex items-center justify-center text-[6px] font-bold text-white tracking-widest`}>{label}</div>
+      <div className={`text-xl mt-2 ${iconColor}`}>{icon}</div>
+    </div>
+  );
+}
 
 const desktopIcons = [
   { id: "projects-folder", label: "Projects", icon: <FcFolder className="text-[48px]" /> },
-  { id: "resume", label: "Resume.pdf", icon: <div className="w-10 h-12 bg-[#2d2d2d] rounded shadow-sm border border-white/10 flex flex-col items-center justify-center text-red-400 overflow-hidden relative"><div className="absolute top-0 w-full h-3 bg-red-600 flex items-center justify-center text-[6px] font-bold text-white tracking-widest">PDF</div><FiFileText className="text-xl mt-2" /></div> },
-  { id: "about", label: "About Me", icon: <div className="w-12 h-12 bg-[#2d2d2d] rounded shadow-sm border border-white/10 flex items-center justify-center text-blue-400 font-bold font-serif text-xl">A</div> },
+  { id: "resume", label: "Resume.pdf", icon: <DesktopFileIcon label="PDF" labelColor="bg-red-600" icon={<FiFileText />} iconColor="text-red-400" /> },
+  { id: "about", label: "About Me", icon: <DesktopFileIcon label="DOC" labelColor="bg-blue-600" icon={<FiUser />} iconColor="text-blue-400" /> },
 ];
 import { useState } from "react";
 

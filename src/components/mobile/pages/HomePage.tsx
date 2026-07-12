@@ -117,7 +117,7 @@ export default function HomePage({ setActiveTab }: HomePageProps) {
             </div>
             <div className="flex-1">
               <h4 className="text-white font-semibold text-[15px]">Cisco Certified</h4>
-              <p className="text-[#b9cac9] text-[13px]">CCNA, Cybersecurity, AI</p>
+              <p className="text-[#b9cac9] text-[13px]">CCNA, Cybersecurity, Modern AI, Data Science</p>
             </div>
           </div>
           <div className="flex items-center gap-4">

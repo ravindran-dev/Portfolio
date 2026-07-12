@@ -165,6 +165,61 @@ Our solution leverages **AI and data-driven models** to:
 - **AI/ML**: Scikit-learn, XGBoost, PyTorch, LangChain (RAG)
     `
   },
+  "Archon": {
+    title: "Archon",
+    description: "Security-hardened AUR package manager for Arch Linux",
+    tech: ["Rust", "eBPF (Aya)", "Bubblewrap", "libalpm"],
+    github: "https://github.com/ravindran-dev/archon",
+    content: `
+# Archon
+
+> **Security-hardened AUR package manager for Arch Linux**
+> Resolves cross-source dependency graphs and sandboxes untrusted build scripts, detecting malicious PKGBUILD behavior via eBPF-based syscall monitoring with <5% build-time overhead.
+
+## Project Overview
+Archon is a package manager that unifies Arch's official repositories with the community-maintained AUR, while treating every AUR build script as untrusted by default. Instead of trusting arbitrary shell scripts fetched from the internet, Archon sandboxes the build process and watches it at the syscall level for signs of malicious behavior.
+
+## Objectives
+* Resolve dependency graphs spanning both official repos (via libalpm) and the AUR
+* Sandbox untrusted PKGBUILD build scripts before they touch the host system
+* Detect malicious build-time behavior without relying on static analysis alone
+* Keep the security layer cheap enough for everyday package installs
+
+## System Architecture
+### High-Level Flow
+\`\`\`
+PKGBUILD (AUR)
+      ↓
+Dependency Resolver (official repos + AUR, via libalpm)
+      ↓
+Bubblewrap Sandbox (isolated build environment)
+      ↓
+eBPF Syscall Monitor (execve, openat, connect)
+      ↓
+Verdict → Build Artifact / Blocked
+\`\`\`
+
+## Core Capabilities
+### Cross-Source Dependency Resolution
+- Walks dependency graphs across official Arch repos and the AUR in a single pass
+- Uses libalpm bindings to stay consistent with pacman's own resolution semantics
+
+### Sandboxed Builds
+- Every AUR build runs inside a Bubblewrap namespace with restricted filesystem and network access
+- Prevents build scripts from touching the host system outside their build directory
+
+### eBPF-Based Syscall Monitoring
+- Uses Aya (Rust eBPF) to trace \`execve\`, \`openat\`, and \`connect\` syscalls during the build
+- Flags suspicious patterns (unexpected network calls, writes outside the build root, unexpected process spawns) in real time
+- Adds under 5% build-time overhead compared to an unsandboxed build
+
+## Tech Stack
+- **Language**: Rust
+- **Sandboxing**: Bubblewrap
+- **Observability**: eBPF via Aya
+- **Package Resolution**: libalpm
+    `
+  },
   "AISoftSkill": {
     title: "AI Soft Skill Coach",
     description: "AI-powered interview preparation tool",

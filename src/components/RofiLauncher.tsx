@@ -23,6 +23,8 @@ const finderFiles = [
   { id: "tiforge", label: "Ti Forge 2026", icon: FiFileText, type: "file" },
   { id: "sustainability", label: "Sustainability Hackathon", icon: FiFileText, type: "file" },
   { id: "icpc", label: "ICPC 2025", icon: FiFileText, type: "file" },
+  { id: "codechef", label: "Codechef Rating", icon: FiFileText, type: "file" },
+  { id: "codeforces", label: "Codeforces Rating", icon: FiFileText, type: "file" },
   ...Object.keys(projectsData).map((key) => ({
     id: key,
     label: projectsData[key as keyof typeof projectsData].title,

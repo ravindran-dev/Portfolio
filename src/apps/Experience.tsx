@@ -5,21 +5,27 @@ import Window from "@/components/Window";
 import { motion } from "framer-motion";
 
 const logs = [
-  "> AI-ML Virtual Internship @ AICTE & EduSkills",
-  "> Role: Full-Stack Development | Apr 2025 - Jun 2025",
-  "> Optimized model inference workflow latency by ~30%",
-  "> Preprocessed datasets & integrated model pipelines",
-  "",
-  "> Object Detection Developer @ CIT Drone Tech",
+  "> Object Detection in Drones @ CIT Drone Technology Team",
   "> Competition: NIDAR | Oct 2025 - Dec 2025",
-  "> Accomplished ~96% drone object detection accuracy",
-  "> Optimized model footprint under 1 GFLOP for edge device",
+  "> Engineered a sub-1 GFLOP real-time object detection model",
+  "> (NanoDet backbone, YOLO-style heads) achieving 96% mAP",
+  "> and 30+ FPS on-device inference via TensorRT INT8 quantization",
+  "> Evaluated FP32 vs. INT8 and backbone trade-offs to meet strict",
+  "> compute constraints for autonomous drone payloads",
+  "> Presented results at NIDAR 2025",
   "",
-  "> Open Source Contributor @ AWS & SWOC",
-  "> Cloud & Systems Development | Oct 2025 - Present",
-  "> Contributed to AWS s2n-tls open source security repository",
-  "> Navigated SWOC PRs, reducing operational errors by ~90%",
-  "> Coordinated with distributed teams via Git & GitHub"
+  "> Full-Stack Development @ AI/ML Virtual Internship (AICTE & EduSkills)",
+  "> Apr 2025 - Jun 2025",
+  "> Built and deployed a full-stack web application",
+  "> (React frontend, Flask/Python backend) serving ML model",
+  "> predictions via REST APIs",
+  "> Supported 100+ concurrent user requests during testing",
+  "",
+  "> Open Source Contributor @ AWS s2n-tls",
+  "> 2024 - Present",
+  "> Contributed patches to AWS s2n-tls (C, TLS 1.3 implementation)",
+  "> Addressed documentation gaps and correctness issues,",
+  "> reviewed and merged by maintainers"
 ];
 
 export default function Experience() {
@@ -50,7 +56,7 @@ export default function Experience() {
             key={index}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className={`${log?.startsWith(">") ? "" : "h-4"} ${log?.includes("Internship") || log?.includes("Contributor") || log?.includes("Engineer") ? "text-cyan-400 font-bold mt-2" : ""}`}
+            className={`${log?.startsWith(">") ? "" : "h-4"} ${log?.includes("@") ? "text-cyan-400 font-bold mt-2" : ""}`}
           >
             {log}
           </motion.div>

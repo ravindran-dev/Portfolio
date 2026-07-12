@@ -1,8 +1,5 @@
 "use server";
 
-import fs from "fs/promises";
-import path from "path";
-
 interface ContactSubmission {
   id: string;
   name: string;
@@ -24,20 +21,6 @@ export async function sendContactEmail(name: string, email: string, message: str
       message,
       timestamp: new Date().toLocaleString("en-US", { timeZone: "Asia/Kolkata" })
     };
-
-    // Save locally to a JSON file in the project root workspace
-    const filePath = path.join(process.cwd(), "messages.json");
-    
-    let messages: ContactSubmission[] = [];
-    try {
-      const data = await fs.readFile(filePath, "utf-8");
-      messages = JSON.parse(data);
-    } catch (e) {
-      // File doesn't exist yet
-    }
-
-    messages.push(newMessage);
-    await fs.writeFile(filePath, JSON.stringify(messages, null, 2), "utf-8");
 
     // Professional styled HTML Email Template
     const htmlContent = `
@@ -77,7 +60,7 @@ export async function sendContactEmail(name: string, email: string, message: str
     `;
 
     // Console log for server-side visibility
-    console.log(`[Contact Submission] Saved message to messages.json from ${name} (${email})`);
+    console.log(`[Contact Submission] Received message from ${name} (${email})`);
 
     // SMTP forwarding credentials
     const user = process.env.SMTP_USER || process.env.GMAIL_USER;

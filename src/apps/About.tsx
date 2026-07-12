@@ -20,10 +20,10 @@ export default function About() {
         </div>
       </div>
       <p className="text-lg leading-relaxed mb-4 text-white/80">
-        AI/ML Engineer specializing in computer vision, edge AI and scalable systems. I have a proven track record of building high-performance models and full-stack AI applications, with hackathon wins and open-source contributions.
+        Computer Science undergraduate (AI &amp; ML) with hands-on experience in edge inference, computer vision, and full-stack systems engineering. I've built sub-1-GFLOP real-time object detection models for drone hardware and won 2 national hackathons.
       </p>
       <p className="text-lg leading-relaxed mb-4 text-white/80">
-        Currently pursuing B.E. in Computer Science and Engineering (AI & ML) at Chennai Institute of Technology (Sept 2024 – Present) with a CGPA of 9.24/10.
+        LeetCode Knight (2085 rating) and ICPC 2025 participant, proficient across AOSP, PyTorch, TensorRT, Go, Rust, CUDA, and distributed backend systems. Currently pursuing B.E. in Computer Science and Engineering (AI &amp; ML) at Chennai Institute of Technology (Sept 2024 – Present) with a CGPA of 9.24/10.
       </p>
       <div className="mt-8 border-l-4 border-blue-500 pl-4 bg-white/5 p-4 rounded-r-lg">
         <p className="text-sm font-mono text-white/90 m-0 italic">

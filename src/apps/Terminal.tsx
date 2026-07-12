@@ -54,9 +54,9 @@ Kernel: 6.18.7
 Shell: zsh
 WM: Hyprland
 Editor: Neovim
-Languages: Python, Rust, Golang, C++, Java, JavaScript, TypeScript
-AI & ML: PyTorch, TensorFlow, Scikit-learn, Pandas, NumPy, OpenCV, Pytorch Lightning, Hugging Face, RAG
-Backend: Flask, FastAPI, Node.js, Express.js, MQTT, REST APIs
+Languages: Python, Rust, Golang, C++, C, TypeScript, JavaScript, SQL, CUDA
+AI & ML: PyTorch, TensorRT, TinyGrad, TensorFlow Lite, DeepStream SDK, LangChain, RAG
+Backend: FastAPI, Flask, MQTT, WebSockets, REST APIs
 Frontend: React, Next.js, HTML, CSS, Tailwind, Kotlin (Android)
 Database: PostgreSQL, MongoDB, SQLite, Firebase
 DevOps: Docker, Git, Linux, CI/CD`}
@@ -69,7 +69,7 @@ DevOps: Docker, Git, Linux, CI/CD`}
         return (
           <div className="flex gap-4 text-cyan-400">
             <a href="https://github.com/ravindran-dev" target="_blank" className="hover:underline hover:text-white">GitHub</a> |
-            <a href="https://www.linkedin.com/in/ravindran-s-982702327" target="_blank" className="hover:underline hover:text-white">LinkedIn</a> |
+            <a href="https://www.linkedin.com/in/ravindran-s" target="_blank" className="hover:underline hover:text-white">LinkedIn</a> |
             <a href="mailto:ravindrans.dev@gmail.com" className="hover:underline hover:text-white">Email</a>
           </div>
         );
@@ -77,12 +77,13 @@ DevOps: Docker, Git, Linux, CI/CD`}
         return (
           <pre className="text-white/80 font-mono">
             {`projects/
-├── GenuineGate (Golang + WebSocket)
-├── Microdet (PyTorch + OpenCV)
+├── MicroDet (TinyGrad + PyTorch + TensorRT)
+├── Archon (Rust + eBPF, AUR package manager)
+├── MachineGuard (Kotlin + MQTT + Firebase)
+├── GenuineGate (Go + Redis + Nginx)
+├── AirMouse3D (Rust + Firebase)
 ├── Mining LCA Tool (RAG + Full-Stack)
-├── SpamZero (ML + React)
-├── SmartSpend (ML + Full-Stack)
-└── Linux Tools & Dotfiles`}
+└── AI Soft Skill Coach (Agentic AI + LLMs)`}
           </pre>
         );
       case "reboot":

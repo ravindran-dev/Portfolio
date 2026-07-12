@@ -9,14 +9,36 @@ import Achievements from "./Achievements";
 import { projectsData } from "@/data/projectsData";
 import ProjectCaseStudy from "@/components/ProjectCaseStudy";
 
-import { 
-  FiClock, FiUsers, FiGrid, FiDownload, FiMonitor, FiFileText, 
-  FiChevronLeft, FiChevronRight, FiShare, FiSearch, FiMoreHorizontal, 
-  FiX, FiMinus, FiMaximize2, FiTerminal, FiAward, FiStar, FiZap, FiCode
+import {
+  FiClock, FiUsers, FiGrid, FiDownload, FiMonitor, FiFileText,
+  FiChevronLeft, FiChevronRight, FiShare, FiSearch, FiMoreHorizontal,
+  FiX, FiMinus, FiMaximize2, FiTerminal, FiAward, FiStar, FiZap, FiCode,
+  FiTag, FiList, FiColumns, FiTarget, FiActivity, FiUser
 } from "react-icons/fi";
-import { FcFolder, FcBriefcase, FcMultipleDevices } from "react-icons/fc";
-import { SiJson, SiGoogledrive } from "react-icons/si";
+import { FcFolder } from "react-icons/fc";
+import { SiJson, SiGoogledrive, SiArchlinux } from "react-icons/si";
 import { useDesktopStore } from "@/store/useDesktopStore";
+
+function FileIcon({ label, labelColor, icon, iconColor }: { label: string; labelColor: string; icon: React.ReactNode; iconColor: string }) {
+  return (
+    <div className="w-16 h-16 bg-[#2d2d2d] rounded-lg shadow-sm border border-white/10 flex flex-col items-center justify-center overflow-hidden relative">
+      <div className={`absolute top-0 w-full h-4 ${labelColor} flex items-center justify-center text-[7px] font-bold text-white tracking-widest`}>{label}</div>
+      <div className={`text-2xl mt-3 ${iconColor}`}>{icon}</div>
+    </div>
+  );
+}
+
+function ProjectIcon({ icon, iconColor }: { icon: React.ReactNode; iconColor: string }) {
+  return (
+    <div className={`w-16 h-16 bg-[#1e1e1e] rounded-xl border border-white/10 flex items-center justify-center shadow-lg ${iconColor}`}>
+      {icon}
+    </div>
+  );
+}
+
+const glassBtn = "w-8 h-8 rounded-full flex items-center justify-center border border-white/10 bg-white/5 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] hover:bg-white/15 hover:border-white/25 active:scale-95 transition-all text-white/70 hover:text-white";
+const glassBtnActive = "w-8 h-8 rounded-full flex items-center justify-center border border-white/25 bg-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.15)] text-white";
+const glassBtnDisabled = "w-8 h-8 rounded-full flex items-center justify-center border border-white/5 bg-white/5 opacity-30 cursor-not-allowed text-white/50";
 
 export default function Explorer() {
   const [openedFile, setOpenedFile] = useState<string | null>(null);
@@ -47,7 +69,7 @@ export default function Explorer() {
         } else if (id === "contact") {
           openWindow("contact", "Contact");
         } else {
-          if (["leetcode", "tiforge", "sustainability", "icpc"].includes(id)) {
+          if (["leetcode", "tiforge", "sustainability", "icpc", "codechef", "codeforces"].includes(id)) {
             setCurrentFolder("achievements-folder");
           } else {
             setCurrentFolder(null);
@@ -91,12 +113,12 @@ export default function Explorer() {
   ];
 
   const files = [
-    { id: "about", label: "About Me.pages", type: "file", icon: <div className="w-16 h-16 bg-[#2d2d2d] rounded shadow-sm border border-white/10 flex items-center justify-center text-blue-400 font-bold font-serif text-2xl">A</div> },
-    { id: "skills", label: "Skills.json", type: "file", icon: <div className="w-16 h-16 bg-[#2d2d2d] rounded shadow-sm border border-white/10 flex items-center justify-center text-yellow-500 text-3xl"><SiJson /></div> },
+    { id: "about", label: "About Me.pages", type: "file", icon: <FileIcon label="DOC" labelColor="bg-blue-600" icon={<FiUser />} iconColor="text-blue-400" /> },
+    { id: "skills", label: "Skills.json", type: "file", icon: <FileIcon label="JSON" labelColor="bg-yellow-600" icon={<SiJson />} iconColor="text-yellow-500" /> },
     { id: "projects-folder", label: "Projects", type: "folder", icon: <FcFolder className="text-[64px]" /> },
-    { id: "resume", label: "Resume.pdf", type: "file", icon: <div className="w-14 h-16 bg-[#2d2d2d] rounded shadow-sm border border-white/10 flex flex-col items-center justify-center text-red-400 overflow-hidden relative"><div className="absolute top-0 w-full h-4 bg-red-600 flex items-center justify-center text-[7px] font-bold text-white tracking-widest">PDF</div><FiFileText className="text-2xl mt-3" /></div> },
-    { id: "experience", label: "Experience.log", type: "file", icon: <div className="w-16 h-16 bg-[#1a1b26] rounded shadow-sm border border-gray-700 flex items-center justify-center text-gray-300 text-2xl"><FiTerminal /></div> },
-    { id: "contact", label: "Contact.sh", type: "file", icon: <div className="w-16 h-16 bg-[#1a1b26] rounded shadow-sm border border-gray-700 flex items-center justify-center text-green-400 text-2xl font-mono">{">_"}</div> },
+    { id: "resume", label: "Resume.pdf", type: "file", icon: <FileIcon label="PDF" labelColor="bg-red-600" icon={<FiFileText />} iconColor="text-red-400" /> },
+    { id: "experience", label: "Experience.log", type: "file", icon: <FileIcon label="LOG" labelColor="bg-gray-600" icon={<FiTerminal />} iconColor="text-gray-300" /> },
+    { id: "contact", label: "Contact.sh", type: "file", icon: <FileIcon label="SH" labelColor="bg-green-700" icon={<span className="font-mono text-lg">{">_"}</span>} iconColor="text-green-400" /> },
     { id: "achievements-folder", label: "Achievements", type: "folder", icon: <FcFolder className="text-[64px]" /> },
   ];
 
@@ -107,42 +129,57 @@ export default function Explorer() {
   ].filter(Boolean);
 
   const projectFiles = [
-    { id: "MachineGuard", label: "MachineGuard", type: "project", icon: <FcBriefcase className="text-[64px]" /> },
-    { id: "MicroDet", label: "MicroDet", type: "project", icon: <FcMultipleDevices className="text-[64px]" /> },
-    { id: "GenuineGate", label: "GenuineGate", type: "project", icon: <div className="w-16 h-16 bg-[#1e1e1e] rounded-xl border border-white/10 flex items-center justify-center text-purple-400 shadow-lg"><FiCode className="text-3xl" /></div> },
-    { id: "AirMouse3D", label: "AirMouse3D", type: "project", icon: <div className="w-16 h-16 bg-[#1e1e1e] rounded-xl border border-white/10 flex items-center justify-center text-blue-400 shadow-lg"><FiZap className="text-3xl" /></div> },
-    { id: "MiningLCA", label: "Mining LCA Tool", type: "project", icon: <div className="w-16 h-16 bg-[#1e1e1e] rounded-xl border border-white/10 flex items-center justify-center text-green-400 shadow-lg"><FiMonitor className="text-3xl" /></div> },
-    { id: "AISoftSkill", label: "AI Soft Skill Coach", type: "project", icon: <div className="w-16 h-16 bg-[#1e1e1e] rounded-xl border border-white/10 flex items-center justify-center text-orange-400 shadow-lg"><FiUsers className="text-3xl" /></div> },
+    { id: "MachineGuard", label: "MachineGuard", type: "project", icon: <ProjectIcon icon={<FiActivity className="text-3xl" />} iconColor="text-amber-400" /> },
+    { id: "MicroDet", label: "MicroDet", type: "project", icon: <ProjectIcon icon={<FiTarget className="text-3xl" />} iconColor="text-teal-400" /> },
+    { id: "Archon", label: "Archon", type: "project", icon: <ProjectIcon icon={<SiArchlinux className="text-3xl" />} iconColor="text-sky-400" /> },
+    { id: "GenuineGate", label: "GenuineGate", type: "project", icon: <ProjectIcon icon={<FiCode className="text-3xl" />} iconColor="text-purple-400" /> },
+    { id: "AirMouse3D", label: "AirMouse3D", type: "project", icon: <ProjectIcon icon={<FiZap className="text-3xl" />} iconColor="text-blue-400" /> },
+    { id: "MiningLCA", label: "Mining LCA Tool", type: "project", icon: <ProjectIcon icon={<FiMonitor className="text-3xl" />} iconColor="text-green-400" /> },
+    { id: "AISoftSkill", label: "AI Soft Skill Coach", type: "project", icon: <ProjectIcon icon={<FiUsers className="text-3xl" />} iconColor="text-orange-400" /> },
   ];
 
   const achievementFiles = [
-    { 
-      id: "leetcode", 
-      label: "LeetCode Knight.pages", 
-      type: "file", 
-      icon: <div className="w-16 h-16 bg-[#2d2d2d] rounded shadow-sm border border-white/10 flex items-center justify-center text-yellow-500 text-3xl"><FiAward /></div>, 
-      content: "Knight Status on LeetCode: Achieved a peak contest rating of 2071 (Knight badge holder). Solved 500+ problems across various categories including Dynamic Programming, Graph Theory, and Advanced Algorithms. Consistently ranked in the top 500 in weekly and bi-weekly contests." 
+    {
+      id: "leetcode",
+      label: "LeetCode Knight.pages",
+      type: "file",
+      icon: <FileIcon label="AWD" labelColor="bg-yellow-600" icon={<FiAward />} iconColor="text-yellow-500" />,
+      content: "Knight Status on LeetCode: Achieved a peak contest rating of 2085 (Knight badge holder). Solved 500+ problems across various categories including Dynamic Programming, Graph Theory, and Advanced Algorithms. Consistently ranked in the top 500 in weekly and bi-weekly contests."
     },
-    { 
-      id: "tiforge", 
-      label: "Ti Forge 2026.pages", 
-      type: "file", 
-      icon: <div className="w-16 h-16 bg-[#2d2d2d] rounded shadow-sm border border-white/10 flex items-center justify-center text-blue-400 text-3xl"><FiStar /></div>, 
-      content: "First Place Winner at Ti Forge 2026 Hackathon: Developed 'Machine Guard AI', an IoT-driven industrial monitoring platform with autonomous anomaly detection. Our solution focused on predictive maintenance and worker safety, securing the grand prize of INR 50,000 against 50+ competing teams." 
+    {
+      id: "tiforge",
+      label: "Ti Forge 2026.pages",
+      type: "file",
+      icon: <FileIcon label="AWD" labelColor="bg-blue-600" icon={<FiStar />} iconColor="text-blue-400" />,
+      content: "First Place Winner at Ti Forge 2026 Hackathon: Developed 'Machine Guard AI', an IoT-driven industrial monitoring platform with autonomous anomaly detection. Our solution focused on predictive maintenance and worker safety, securing the grand prize of INR 50,000 against 50+ competing teams."
     },
-    { 
-      id: "sustainability", 
-      label: "Sustainability Hackathon.pages", 
-      type: "file", 
-      icon: <div className="w-16 h-16 bg-[#2d2d2d] rounded shadow-sm border border-white/10 flex items-center justify-center text-green-400 text-3xl"><FiZap /></div>, 
-      content: "First Place at AI for Sustainability Hackathon: Built an AI system for real-time carbon footprint tracking and optimization in manufacturing supply chains. Awarded USD 125 and Amazon vouchers worth 300 AED. Recognized for technical innovation and environmental impact." 
+    {
+      id: "sustainability",
+      label: "Sustainability Hackathon.pages",
+      type: "file",
+      icon: <FileIcon label="AWD" labelColor="bg-green-600" icon={<FiZap />} iconColor="text-green-400" />,
+      content: "First Place at AI for Sustainability Hackathon: Built an AI system for real-time carbon footprint tracking and optimization in manufacturing supply chains. Awarded USD 125 and Amazon vouchers worth 300 AED. Recognized for technical innovation and environmental impact."
     },
-    { 
-      id: "icpc", 
-      label: "ICPC 2025.pages", 
-      type: "file", 
-      icon: <div className="w-16 h-16 bg-[#2d2d2d] rounded shadow-sm border border-white/10 flex items-center justify-center text-purple-400 text-3xl"><FiAward /></div>, 
-      content: "International Collegiate Programming Contest (ICPC) 2025: Secured Global Rank 2,605 in the Preliminary Round out of tens of thousands of participants worldwide. Demonstrated advanced problem-solving skills and algorithmic efficiency under extreme pressure." 
+    {
+      id: "icpc",
+      label: "ICPC 2025.pages",
+      type: "file",
+      icon: <FileIcon label="AWD" labelColor="bg-purple-600" icon={<FiAward />} iconColor="text-purple-400" />,
+      content: "International Collegiate Programming Contest (ICPC) 2025: Secured Global Rank 2,605 in the Preliminary Round out of tens of thousands of participants worldwide. Demonstrated advanced problem-solving skills and algorithmic efficiency under extreme pressure."
+    },
+    {
+      id: "codechef",
+      label: "Codechef Rating.pages",
+      type: "file",
+      icon: <FileIcon label="AWD" labelColor="bg-orange-600" icon={<FiCode />} iconColor="text-orange-400" />,
+      content: "Codechef Peak Rating: Reached a 3-star rating on Codechef with a peak contest rating of 1716, demonstrating consistent competitive programming performance."
+    },
+    {
+      id: "codeforces",
+      label: "Codeforces Rating.pages",
+      type: "file",
+      icon: <FileIcon label="AWD" labelColor="bg-rose-600" icon={<FiCode />} iconColor="text-rose-400" />,
+      content: "Codeforces Peak Rating: Achieved a peak rating of 1135 (Newbie tier) across rated rounds on Codeforces."
     },
   ];
 
@@ -158,7 +195,7 @@ export default function Explorer() {
       else if (item.id === "experience") setOpenedFile("experience");
       else if (item.id === "about") setOpenedFile("about");
       else if (item.id === "skills") setOpenedFile("skills");
-      else if (["leetcode", "tiforge", "sustainability", "icpc"].includes(item.id)) {
+      else if (["leetcode", "tiforge", "sustainability", "icpc", "codechef", "codeforces"].includes(item.id)) {
         // Handle achievement files
         setOpenedFile(item.id);
       }
@@ -240,30 +277,41 @@ export default function Explorer() {
           <div className="flex-1 flex flex-col min-w-0 bg-[#1c1c1e]/50">
             <div onPointerDown={startDrag} className="h-[52px] border-b border-white/5 flex items-center px-4 justify-between cursor-grab active:cursor-grabbing w-full shrink-0">
               <div className="flex items-center gap-2">
-                <button 
+                <button
+                  type="button"
+                  title="Back"
                   onClick={() => {
                     if (openedProject) setOpenedProject(null);
                     else if (openedFile) setOpenedFile(null);
                     else if (currentFolder) setCurrentFolder(null);
                   }}
                   disabled={!openedFile && !currentFolder && !openedProject}
-                  className={`p-1 rounded transition-colors ${!openedFile && !currentFolder && !openedProject ? "opacity-30 cursor-not-allowed text-white/50" : "hover:bg-white/10 text-white/90"}`}
+                  className={!openedFile && !currentFolder && !openedProject ? glassBtnDisabled : glassBtn}
                 >
-                  <FiChevronLeft className="text-xl" />
+                  <FiChevronLeft className="text-sm" />
                 </button>
-                <button disabled className="p-1 rounded opacity-30 cursor-not-allowed text-white/50"><FiChevronRight className="text-xl" /></button>
+                <button type="button" title="Forward" disabled className={glassBtnDisabled}><FiChevronRight className="text-sm" /></button>
                 
                 <h2 className="text-[14px] font-bold text-white/90 ml-2">
                   {openedProject ? projectsData[openedProject as keyof typeof projectsData]?.title : openedFile ? files.find(f => f.id === openedFile)?.label || achievementFiles.find(a => a.id === openedFile)?.label : currentFolder === "projects-folder" ? "Projects" : currentFolder === "achievements-folder" ? "Achievements" : sidebarSections.flatMap(s => s.items).find(i => i.id === selectedSidebar)?.label}
                 </h2>
               </div>
               
-              <div className="flex items-center gap-4 text-white/70">
-                <div className="flex items-center gap-2 bg-[#2d2d2d] rounded-md shadow-sm border border-white/5 p-1 pointer-events-none">
-                  <div className="p-1 bg-white/10 rounded text-white"><FiGrid /></div>
-                  <div className="p-1"><FiFileText /></div>
-                  <div className="p-1"><FiMonitor /></div>
+              <div className="flex items-center gap-1.5 text-white/70">
+                {/* View mode segmented control */}
+                <div className="flex items-center gap-1 mr-1">
+                  <button type="button" title="Icons" className={glassBtnActive}><FiGrid className="text-[13px]" /></button>
+                  <button type="button" title="List" className={glassBtn}><FiList className="text-[13px]" /></button>
+                  <button type="button" title="Columns" className={glassBtn}><FiColumns className="text-[13px]" /></button>
+                  <button type="button" title="Gallery" className={glassBtn}><FiMonitor className="text-[13px]" /></button>
                 </div>
+
+                <div className="w-[1px] h-4 bg-white/10" />
+
+                <button type="button" title="Tags" className={glassBtn}><FiTag className="text-[13px]" /></button>
+                <button type="button" title="Share" className={glassBtn}><FiShare className="text-[13px]" /></button>
+                <button type="button" title="More" className={glassBtn}><FiMoreHorizontal className="text-[13px]" /></button>
+
                 <div className="relative flex items-center gap-2">
                   <AnimatePresence>
                     {isSearchOpen && (
@@ -286,11 +334,13 @@ export default function Explorer() {
                       </motion.div>
                     )}
                   </AnimatePresence>
-                  <button 
+                  <button
+                    type="button"
+                    title="Search"
                     onClick={() => setIsSearchOpen(!isSearchOpen)}
-                    className={`p-1.5 rounded-md transition-colors ${isSearchOpen ? 'bg-[#0058d0] text-white' : 'hover:bg-white/10 text-white/70'}`}
+                    className={isSearchOpen ? glassBtnActive : glassBtn}
                   >
-                    <FiSearch className="text-lg" />
+                    <FiSearch className="text-sm" />
                   </button>
                 </div>
               </div>
@@ -303,19 +353,24 @@ export default function Explorer() {
                   <Achievements />
                 </div>
               ) : (
-                <div className="p-8 grid grid-cols-4 sm:grid-cols-5 md:grid-cols-6 gap-x-4 gap-y-10 place-items-start overflow-y-auto content-start flex-1">
-                  {filteredItems.map(item => (
-                    <div key={item.id} onDoubleClick={() => handleDoubleClick(item)} className="flex flex-col items-center gap-2 cursor-pointer group w-24 p-2 rounded-lg hover:bg-white/5 transition-all">
-                      <div className="drop-shadow-sm group-hover:scale-105 group-active:scale-95 transition-transform">{item.icon}</div>
-                      <span className="text-[12px] text-white/80 text-center font-medium group-hover:bg-[#0058d0] group-hover:text-white px-1.5 py-0.5 rounded transition-colors line-clamp-2">{item.label}</span>
-                    </div>
-                  ))}
-                  {filteredItems.length === 0 && (
-                    <div className="col-span-full flex flex-col items-center justify-center mt-20 text-white/40 w-full">
-                      <FiSearch className="text-4xl mb-4 opacity-50" />
-                      <p>No results found for "{searchQuery}"</p>
-                    </div>
-                  )}
+                <div className="flex-1 flex flex-col min-h-0">
+                  <div className="p-8 grid grid-cols-4 sm:grid-cols-5 md:grid-cols-6 gap-x-4 gap-y-10 place-items-start overflow-y-auto content-start flex-1 min-h-0">
+                    {filteredItems.map(item => (
+                      <div key={item.id} onDoubleClick={() => handleDoubleClick(item)} className="flex flex-col items-center gap-2 cursor-pointer group w-24 p-2 rounded-lg hover:bg-white/5 transition-all">
+                        <div className="drop-shadow-sm group-hover:scale-105 group-active:scale-95 transition-transform">{item.icon}</div>
+                        <span className="text-[12px] text-white/80 text-center font-medium group-hover:bg-[#0058d0] group-hover:text-white px-1.5 py-0.5 rounded transition-colors line-clamp-2">{item.label}</span>
+                      </div>
+                    ))}
+                    {filteredItems.length === 0 && (
+                      <div className="col-span-full flex flex-col items-center justify-center mt-20 text-white/40 w-full">
+                        <FiSearch className="text-4xl mb-4 opacity-50" />
+                        <p>No results found for "{searchQuery}"</p>
+                      </div>
+                    )}
+                  </div>
+                  <div className="h-6 shrink-0 border-t border-white/5 bg-[#1c1c1e]/80 flex items-center px-4 text-[11px] text-white/40 select-none">
+                    {filteredItems.length} item{filteredItems.length !== 1 ? "s" : ""}
+                  </div>
                 </div>
               )
             ) : openedProject ? (
