@@ -33,13 +33,13 @@ const systemdLogs = [
   "Reached target Graphical Interface.",
   "Starting Wayland Compositor (Hyprland)...",
   "Initializing UI...",
-  "Mounting RavindranOS Portfolio System...",
+  "Mounting Portfolio filesystem at ~/portfolio...",
   "Loading Profile...",
-  "Welcome to RavindranOS."
+  "Welcome to Arch Linux."
 ];
 
 const neofetchLines = [
-  { label: "OS",       value: "RavindranOS x86_64" },
+  { label: "OS",       value: "Arch Linux x86_64" },
   { label: "Kernel",   value: "6.6.1-arch1-1" },
   { label: "Uptime",   value: "0 mins" },
   { label: "Packages", value: "1337 (pacman)" },
@@ -106,13 +106,16 @@ export default function BootScreen() {
         {/* ── Phase 1: GRUB ── */}
         {phase === "grub" && (
           <div className="w-full max-w-4xl mx-auto mt-10 text-white/90">
-            <p className="mb-4 text-center">GNU GRUB  version 2.06</p>
-            <div className="border border-white/50 p-2 mb-4">
-              <div className="bg-white text-black font-bold p-1">*Arch Linux</div>
-              <div className="p-1"> Advanced options for Arch Linux</div>
-              <div className="p-1"> UEFI Firmware Settings</div>
+            <p className="mb-4 text-center">GNU GRUB  version 2.12</p>
+            <div className="border-2 border-[#1793d1]/70 p-2 mb-4 shadow-[0_0_30px_rgba(23,147,209,0.15)]">
+              <div className="bg-[#1793d1] text-[#11111b] font-bold p-1">*Arch Linux</div>
+              <div className="p-1 text-white/70"> Arch Linux (fallback initramfs)</div>
+              <div className="p-1 text-white/70"> UEFI Firmware Settings</div>
             </div>
-            <p className="mt-8 animate-pulse">Booting 'Arch Linux' in 1s...</p>
+            <p className="text-white/40 text-xs text-center">
+              Use the ↑ and ↓ keys to select which entry is highlighted.
+            </p>
+            <p className="mt-8 animate-pulse text-[#1793d1]">Booting 'Arch Linux' in 1s...</p>
           </div>
         )}
 
@@ -152,7 +155,7 @@ export default function BootScreen() {
             className="flex items-center justify-center h-full w-full gap-16"
           >
             {/* Arch ASCII art */}
-            <pre className="text-[#00b4d8] text-[11px] sm:text-[13px] leading-tight select-none">{`                   -\`
+            <pre className="text-[#1793d1] text-[11px] sm:text-[13px] leading-tight select-none drop-shadow-[0_0_16px_rgba(23,147,209,0.4)]">{`                   -\`
                   .o+\`
                  \`ooo/
                 \`+oooo:
@@ -174,11 +177,15 @@ export default function BootScreen() {
 
             {/* System info */}
             <div className="flex flex-col gap-1.5">
-              <div className="text-[#00b4d8] font-bold text-base mb-2">ravindran@RavindranOS</div>
+              <div className="font-bold text-base mb-2">
+                <span className="text-[#1793d1]">ravindran</span>
+                <span className="text-white/60">@</span>
+                <span className="text-[#1793d1]">arch</span>
+              </div>
               <div className="text-white/40 text-xs mb-3">─────────────────────────</div>
               {neofetchLines.map(({ label, value }) => (
                 <div key={label} className="flex gap-2 text-sm">
-                  <span className="text-[#00b4d8] font-bold w-20 text-right">{label}:</span>
+                  <span className="text-[#1793d1] font-bold w-20 text-right">{label}:</span>
                   <span className="text-white/80">{value}</span>
                 </div>
               ))}
@@ -226,9 +233,9 @@ export default function BootScreen() {
               className="absolute top-10 left-0 right-0 flex flex-col items-center gap-2"
             >
               <div className="text-white/90 font-mono text-xs tracking-[0.4em] uppercase">
-                RavindranOS — Portfolio Edition
+                Arch Linux — Ravindran's Portfolio Edition
               </div>
-              <div className="w-24 h-[1px] bg-[#00b4d8]/60" />
+              <div className="w-24 h-[1px] bg-[#1793d1]/70" />
             </motion.div>
 
             {/* Bottom overlay: loading bar + text */}
@@ -244,7 +251,7 @@ export default function BootScreen() {
                   initial={{ width: "0%" }}
                   animate={{ width: "100%" }}
                   transition={{ duration: 2, ease: "linear", delay: 0.8 }}
-                  className="h-full bg-[#00b4d8] rounded-full"
+                  className="h-full bg-[#1793d1] rounded-full shadow-[0_0_10px_rgba(23,147,209,0.8)]"
                 />
               </div>
               <p className="text-white/50 font-mono text-[11px] tracking-[0.35em] uppercase animate-pulse">

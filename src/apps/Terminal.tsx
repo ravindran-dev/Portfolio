@@ -12,7 +12,7 @@ interface TerminalLine {
 
 export default function Terminal() {
   const [history, setHistory] = useState<TerminalLine[]>([
-    { id: "0", type: "output", content: "RavindranOS v1.0.0 (tty1)\n\nType \"help\" for a list of available commands." }
+    { id: "0", type: "output", content: "Arch Linux 6.18.7-arch1-1 (tty1)\n\nType \"help\" for a list of available commands." }
   ]);
   const [input, setInput] = useState("");
   const bottomRef = useRef<HTMLDivElement>(null);
@@ -41,11 +41,26 @@ export default function Terminal() {
             <div><span className="text-cyan-400 font-bold w-20 inline-block">clear</span> - Clear the terminal</div>
             <div><span className="text-cyan-400 font-bold w-20 inline-block">contact</span> - Show contact links</div>
             <div><span className="text-cyan-400 font-bold w-20 inline-block">projects</span> - List portfolio projects</div>
+            <div><span className="text-cyan-400 font-bold w-20 inline-block">pacman</span> - Package manager (try: pacman -Syu)</div>
             <div><span className="text-cyan-400 font-bold w-20 inline-block">reboot</span> - Restart the system</div>
           </div>
         );
       case "whoami":
         return "AI/ML Engineer | Backend Developer | Systems Programmer | Open Source Contributor";
+      case "pacman":
+        if (args.slice(1).join(" ").includes("-Syu")) {
+          return (
+            <pre className="text-white/80 font-mono">
+{`:: Synchronizing package databases...
+ core                     131.9 KiB  1024K/s 00:01 [########################] 100%
+ extra                      8.2 MiB  4.31M/s 00:02 [########################] 100%
+:: Starting full system upgrade...
+ there is nothing to do — system already btw-certified`}
+            </pre>
+          );
+        }
+        return "usage: pacman -Syu (full system upgrade)";
+      case "neofetch":
       case "fastfetch":
         return (
           <pre className="text-white/80 font-mono">
@@ -132,8 +147,8 @@ DevOps: Docker, Git, Linux, CI/CD`}
       <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[#a78bfa] transition-all">
         <FaRegClock className="drop-shadow-[0_0_10px_rgba(167,139,250,0.8)]" /> {getTime()}
       </div>
-      <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[#22c55e] transition-all">
-        <FaUser className="drop-shadow-[0_0_10px_rgba(34,197,94,0.8)]" /> ravindran@s
+      <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[#a6e3a1] transition-all">
+        <FaUser className="drop-shadow-[0_0_10px_rgba(166,227,161,0.8)]" /> ravindran@arch
       </div>
       <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[#facc15] transition-all">
         <FaFolder className="drop-shadow-[0_0_10px_rgba(250,204,21,0.8)]" /> ~
@@ -143,7 +158,7 @@ DevOps: Docker, Git, Linux, CI/CD`}
   );
 
   return (
-    <Window id="terminal" title="kitty - Zsh" defaultWidth={860} defaultHeight={600}>
+    <Window id="terminal" title="kitty — zsh" defaultWidth={860} defaultHeight={600}>
       <div
         className="w-full h-full bg-[#0a0a0a]/93 backdrop-blur-3xl p-6 font-mono text-[14px] leading-[1.65] text-[#e5e7eb] overflow-auto cursor-text shadow-[inset_0_0_0_1px_rgba(255,255,255,0.04)]"
         onClick={() => document.getElementById("terminal-input")?.focus()}

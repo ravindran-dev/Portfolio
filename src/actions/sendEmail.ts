@@ -1,5 +1,7 @@
 "use server";
 
+import nodemailer from "nodemailer";
+
 interface ContactSubmission {
   id: string;
   name: string;
@@ -66,23 +68,31 @@ export async function sendContactEmail(name: string, email: string, message: str
     const user = process.env.SMTP_USER || process.env.GMAIL_USER;
     const pass = process.env.SMTP_PASSWORD || process.env.GMAIL_APP_PASSWORD;
 
-    if (user && pass) {
-      const nodemailer = require("nodemailer");
-      const transporter = nodemailer.createTransport({
-        service: "gmail",
-        auth: { user, pass }
-      });
-
-      await transporter.sendMail({
-        from: user,
-        to: "ravindrans.dev@gmail.com",
-        subject: `[Portfolio Connect] Message from ${name}`,
-        html: htmlContent
-      });
-      console.log(`[Contact Submission] Email sent successfully to ravindrans.dev@gmail.com`);
-    } else {
-      console.warn(`[Contact Submission] SMTP credentials missing. Set GMAIL_USER and GMAIL_APP_PASSWORD to enable email sending.`);
+    if (!user || !pass) {
+      console.warn(`[Contact Submission] SMTP credentials missing. Set GMAIL_USER and GMAIL_APP_PASSWORD in the deployment environment.`);
+      return { success: false, error: "Email service is not configured on this deployment." };
     }
+
+    // Explicit SMTP settings (serverless-friendly) instead of the "gmail" shortcut,
+    // with timeouts so a blocked connection fails fast instead of hanging the function.
+    const transporter = nodemailer.createTransport({
+      host: "smtp.gmail.com",
+      port: 465,
+      secure: true,
+      auth: { user, pass },
+      connectionTimeout: 8000,
+      greetingTimeout: 8000,
+      socketTimeout: 10000
+    });
+
+    await transporter.sendMail({
+      from: `"Portfolio Contact" <${user}>`,
+      to: "ravindrans.dev@gmail.com",
+      replyTo: email,
+      subject: `[Portfolio Connect] Message from ${name}`,
+      html: htmlContent
+    });
+    console.log(`[Contact Submission] Email sent successfully to ravindrans.dev@gmail.com`);
 
     return { success: true, message: "Your message has been sent successfully!" };
   } catch (error: any) {

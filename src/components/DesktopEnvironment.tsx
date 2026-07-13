@@ -52,10 +52,13 @@ export default function DesktopEnvironment() {
   return (
     <div className="relative w-full h-full overflow-hidden flex flex-col font-sans selection:bg-primary/30">
       {/* Background Layer */}
-      <div 
+      <div
         className={`absolute inset-0 z-0 bg-cover bg-center bg-no-repeat transition-all duration-1000 ${getWallpaperBg(wallpaper)}`}
       >
-        <div className="absolute inset-0 bg-black/20" />
+        {/* Vignette + top scrim for waybar readability */}
+        <div className="absolute inset-0 bg-black/25" />
+        <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/50 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/40 to-transparent" />
       </div>
 
       <AnimatePresence>

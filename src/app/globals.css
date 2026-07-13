@@ -1,15 +1,46 @@
 @import "tailwindcss";
 
+/* ────────────────────────────────────────────────
+   Arch Linux · Catppuccin Mocha theme system
+   ──────────────────────────────────────────────── */
 @theme {
-  --color-background: #0a0a0a;
-  --color-foreground: #e5e2e1;
-  --color-surface: #131313;
-  --color-surface-container-low: #1c1b1b;
-  --color-surface-container: #201f1f;
-  --color-surface-container-high: #2a2a2a;
-  --color-surface-container-highest: #353534;
-  --color-primary: #00f2ff;
-  --color-secondary: #3b82f6;
+  /* Base surfaces (Catppuccin Mocha) */
+  --color-background: #11111b;            /* crust   */
+  --color-foreground: #cdd6f4;            /* text    */
+  --color-surface: #181825;               /* mantle  */
+  --color-surface-container-low: #1e1e2e; /* base    */
+  --color-surface-container: #24243a;
+  --color-surface-container-high: #313244;   /* surface0 */
+  --color-surface-container-highest: #45475a;/* surface1 */
+
+  /* Accents */
+  --color-primary: #89b4fa;      /* ctp blue     */
+  --color-secondary: #cba6f7;    /* ctp mauve    */
+  --color-arch: #1793d1;         /* Arch blue    */
+
+  /* Catppuccin accent ramp */
+  --color-ctp-rosewater: #f5e0dc;
+  --color-ctp-flamingo: #f2cdcd;
+  --color-ctp-pink: #f5c2e7;
+  --color-ctp-mauve: #cba6f7;
+  --color-ctp-red: #f38ba8;
+  --color-ctp-maroon: #eba0ac;
+  --color-ctp-peach: #fab387;
+  --color-ctp-yellow: #f9e2af;
+  --color-ctp-green: #a6e3a1;
+  --color-ctp-teal: #94e2d5;
+  --color-ctp-sky: #89dceb;
+  --color-ctp-sapphire: #74c7ec;
+  --color-ctp-blue: #89b4fa;
+  --color-ctp-lavender: #b4befe;
+  --color-ctp-text: #cdd6f4;
+  --color-ctp-subtext: #a6adc8;
+  --color-ctp-overlay: #6c7086;
+  --color-ctp-surface0: #313244;
+  --color-ctp-surface1: #45475a;
+  --color-ctp-base: #1e1e2e;
+  --color-ctp-mantle: #181825;
+  --color-ctp-crust: #11111b;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
@@ -25,31 +56,108 @@ body {
   color: var(--color-foreground);
 }
 
-/* Utility classes for Cybernetic Rice style */
+/* ── Hyprland animated gradient border ───────────── */
+@property --hypr-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes hypr-rotate {
+  to {
+    --hypr-angle: 360deg;
+  }
+}
+
+/* Animated ring overlay — transparent center, gradient border only.
+   Works over translucent/glass window content. */
+@utility hypr-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--hypr-angle),
+    #1793d1,
+    #89b4fa,
+    #cba6f7,
+    #74c7ec,
+    #1793d1
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: hypr-rotate 6s linear infinite;
+}
+
+@utility hypr-ring-idle {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: rgba(88, 91, 112, 0.75); /* surface2 */
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* ── Glass materials ─────────────────────────────── */
 @utility glass-panel {
   background: linear-gradient(
     135deg,
     rgba(255, 255, 255, 0.05) 0%,
     rgba(255, 255, 255, 0.01) 100%
   );
-  background-color: rgba(15, 15, 20, 0.55);
+  background-color: rgba(17, 17, 27, 0.6);
   backdrop-filter: blur(28px) saturate(160%);
   -webkit-backdrop-filter: blur(28px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 
+  border: 1px solid rgba(205, 214, 244, 0.08);
+  box-shadow:
     inset 0 1px 1px 0 rgba(255, 255, 255, 0.08),
     0 12px 40px 0 rgba(0, 0, 0, 0.45);
 }
 
+@utility arch-glow {
+  box-shadow: 0 0 18px rgba(23, 147, 209, 0.35);
+}
+
 @utility neon-glow {
-  box-shadow: 0 0 15px rgba(0, 242, 255, 0.2);
+  box-shadow: 0 0 15px rgba(137, 180, 250, 0.25);
 }
 
 @utility neon-border {
-  border: 1px solid rgba(0, 242, 255, 0.2);
+  border: 1px solid rgba(137, 180, 250, 0.25);
 }
 
-/* Custom Scrollbar for terminal vibe */
+/* ── Motion keyframes ────────────────────────────── */
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes blink-caret {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@utility animate-float-slow {
+  animation: float-slow 5s ease-in-out infinite;
+}
+
+@utility animate-blink-caret {
+  animation: blink-caret 1s step-end infinite;
+}
+
+/* ── Scrollbar (kitty/terminal vibe) ─────────────── */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -62,7 +170,7 @@ body {
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-primary);
+  background: var(--color-arch);
 }
 
 @utility noise-grain {
