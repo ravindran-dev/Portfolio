@@ -275,7 +275,7 @@ export default function Explorer() {
         <div className="flex w-full h-full text-white/90 font-[-apple-system,BlinkMacSystemFont,'SF_Pro_Display','Inter',sans-serif]">
 
           {/* Sidebar */}
-          <div className="w-56 bg-[rgba(24,24,37,0.5)] border-r border-white/5 flex flex-col shrink-0">
+          <div className="w-52 bg-[rgba(24,24,37,0.5)] border-r border-white/5 flex flex-col shrink-0">
             <div onPointerDown={startDrag} className="h-[52px] flex items-center px-4 gap-2 cursor-grab active:cursor-grabbing w-full shrink-0">
               <button onClick={(e) => { e.stopPropagation(); closeWindow("explorer"); }} className="w-3 h-3 rounded-full bg-[#ff5f56] hover:bg-[#ff5f56]/90 border border-[#e0443e] flex items-center justify-center group transition-colors"><FiX className="text-black/60 text-[8px] opacity-0 group-hover:opacity-100" /></button>
               <button onClick={(e) => { e.stopPropagation(); minimizeWindow("explorer"); }} className="w-3 h-3 rounded-full bg-[#ffbd2e] hover:bg-[#ffbd2e]/90 border border-[#dea123] flex items-center justify-center group transition-colors"><FiMinus className="text-black/60 text-[8px] opacity-0 group-hover:opacity-100" /></button>
@@ -469,7 +469,7 @@ export default function Explorer() {
               <ProjectCaseStudy projectId={openedProject} />
             ) : (
               <div className="flex-1 overflow-y-auto bg-[#1e1e2e] p-8">
-                <div className="max-w-3xl mx-auto">
+                <div className={openedFile === "about" ? "max-w-5xl mx-auto" : "max-w-3xl mx-auto"}>
                   <div className="prose prose-invert max-w-none text-white/90">
                     {openedFile === "about" && <About />}
                     {openedFile === "skills" && <Skills />}

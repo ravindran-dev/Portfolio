@@ -80,8 +80,8 @@ export default function DesktopEnvironment() {
           <DesktopIcons />
           
           {/* Workspaces container (simulating Hyprland workspaces) */}
-          <motion.div 
-            className="absolute inset-0 top-10 bottom-20 flex transition-transform duration-500 ease-in-out pointer-events-none"
+          <motion.div
+            className="absolute inset-0 top-10 bottom-20 z-50 flex transition-transform duration-500 ease-in-out pointer-events-none"
             style={{ transform: `translateX(-${(activeWorkspace - 1) * 100}vw)` }}
           >
             {[1, 2, 3, 4, 5].map((ws) => (
