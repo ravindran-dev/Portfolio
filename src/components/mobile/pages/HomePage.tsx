@@ -116,8 +116,8 @@ export default function HomePage({ setActiveTab }: HomePageProps) {
               <span className="font-bold text-[#00fbfb] text-lg">C</span>
             </div>
             <div className="flex-1">
-              <h4 className="text-white font-semibold text-[15px]">Cisco Certified</h4>
-              <p className="text-[#b9cac9] text-[13px]">CCNA, Cybersecurity, Modern AI, Data Science</p>
+              <h4 className="text-white font-semibold text-[15px]">Cisco Networking Academy</h4>
+              <p className="text-[#b9cac9] text-[13px]">Python, Cybersecurity, Modern AI, Data Science, CCNA (90–100%)</p>
             </div>
           </div>
           <div className="flex items-center gap-4">
@@ -125,17 +125,26 @@ export default function HomePage({ setActiveTab }: HomePageProps) {
               <span className="font-bold text-[#ff7f1c] text-lg">N</span>
             </div>
             <div className="flex-1">
-              <h4 className="text-white font-semibold text-[15px]">NPTEL IoT</h4>
-              <p className="text-[#b9cac9] text-[13px]">12-week course (75%)</p>
+              <h4 className="text-white font-semibold text-[15px]">NPTEL (IIT Kharagpur)</h4>
+              <p className="text-[#b9cac9] text-[13px]">Introduction to IoT — Elite, 75% (Jul–Oct 2025)</p>
             </div>
           </div>
           <div className="flex items-center gap-4">
             <div className="w-10 h-10 rounded-xl bg-[#4f51dd]/20 flex items-center justify-center flex-shrink-0">
-              <span className="font-bold text-[#4f51dd] text-lg">U</span>
+              <span className="font-bold text-[#4f51dd] text-lg">N</span>
             </div>
             <div className="flex-1">
-              <h4 className="text-white font-semibold text-[15px]">Udemy</h4>
-              <p className="text-[#b9cac9] text-[13px]">Full Stack Development</p>
+              <h4 className="text-white font-semibold text-[15px]">NPTEL (IIT Roorkee)</h4>
+              <p className="text-[#b9cac9] text-[13px]">Data Analytics with Python — Elite, 70% (Jan–Apr 2026)</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-4">
+            <div className="w-10 h-10 rounded-xl bg-[#00fbfb]/20 flex items-center justify-center flex-shrink-0">
+              <span className="font-bold text-[#00fbfb] text-lg">M</span>
+            </div>
+            <div className="flex-1">
+              <h4 className="text-white font-semibold text-[15px]">MongoDB (5x)</h4>
+              <p className="text-[#b9cac9] text-[13px]">RAG, AI Data Strategy, Vector Search, AI Agents, Basics</p>
             </div>
           </div>
         </motion.div>

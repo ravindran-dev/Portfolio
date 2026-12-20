@@ -39,7 +39,7 @@ export default function AboutPage() {
           
           <div>
             <p className="text-[#b9cac9] text-[15px] leading-relaxed">
-              CS undergraduate (AI &amp; ML) with hands-on experience in edge inference, computer vision, and full-stack systems engineering. Built sub-1-GFLOP real-time object detection models for drone hardware and won 2 national hackathons. LeetCode Knight (2085), ICPC 2025 participant, proficient across AOSP, PyTorch, TensorRT, Go, Rust, CUDA, and distributed backend systems.
+              CS undergraduate (AI &amp; ML) with hands-on experience in edge inference, computer vision, and full-stack systems engineering. Built sub-1 GFLOP real-time object detection models for drone hardware and won 3 hackathons. LeetCode Knight (2085), ICPC 2025 Global Rank 2605, proficient across AOSP, PyTorch, TensorRT, TensorFlow Lite, Rust, C/C++, Python, and Linux.
             </p>
           </div>
         </div>

@@ -22,7 +22,6 @@ const logs = [
   "> Supported 100+ concurrent user requests during testing",
   "",
   "> Open Source Contributor @ AWS s2n-tls",
-  "> 2024 - Present",
   "> Contributed patches to AWS s2n-tls (C, TLS 1.3 implementation)",
   "> Addressed documentation gaps and correctness issues,",
   "> reviewed and merged by maintainers"

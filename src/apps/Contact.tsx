@@ -53,8 +53,8 @@ export default function Contact() {
     {
       icon: FiLinkedin,
       label: "LinkedIn",
-      value: "linkedin.com/in/ravindran-s",
-      link: "https://www.linkedin.com/in/ravindran-s",
+      value: "linkedin.com/in/ravindran-s-982702327",
+      link: "https://www.linkedin.com/in/ravindran-s-982702327",
       color: "text-blue-400"
     }
   ];

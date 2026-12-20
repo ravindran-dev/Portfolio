@@ -15,10 +15,10 @@ const projects = [
   },
   {
     id: "Microdet",
-    name: "Microdet",
-    description: "Drone-based object detection for border security. Achieved 92% accuracy in Smart India Hackathon.",
-    tech: ["PyTorch", "OpenCV", "YOLOv8", "CNN"],
-    repo: "https://github.com/ravindran-dev/Microdet"
+    name: "MicroDet",
+    description: "Anchor-free person detector for drone imagery achieving 96% mAP@0.5 and 30+ FPS at sub-1 GFLOP via TensorRT INT8 quantization.",
+    tech: ["Python", "PyTorch", "OpenCV", "CUDA", "TensorRT"],
+    repo: "https://github.com/ravindran-dev/microdet_v2"
   },
   {
     id: "Mining-LCA-Tool",

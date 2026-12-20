@@ -80,60 +80,46 @@ GenuineGate protects checkout flows by analyzing user behavior in real-time:
   },
   "MachineGuard": {
     title: "MachineGuard",
-    description: "AI-powered industrial monitoring platform",
-    tech: ["Kotlin", "Python", "MQTT", "Firebase", "IoT Sensors"],
+    description: "Edge IoT Anomaly Monitoring",
+    tech: ["ESP32", "MQTT", "Flask", "TFLite", "PostgreSQL", "Firebase", "React", "Kotlin"],
     content: `
-# Machine-Guard-AI
-An AI-powered, sustainable industrial monitoring platform combining IoT, machine learning, and autonomous decision-making. Official submission at Ti Forge 2026.
+# Machine Guard - Edge IoT Anomaly Monitoring
+An event-driven industrial intelligence pipeline combining ESP32 sensors, MQTT, Flask REST, quantized TensorFlow Lite inference, Firebase/React dashboards, and a Kotlin app.
 
 ## Project Overview
-Machine-Guard-AI is an end-to-end industrial intelligence system designed to transform industries from reactive monitoring to autonomous, predictive, and sustainable operations with ~94% model accuracy.
+Machine Guard delivers real-time anomaly monitoring handling **1000+ msgs/sec at <50 ms latency**, with a quantized TensorFlow Lite model deployed at the edge achieving **94% accuracy** with low inference overhead.
 
 The platform integrates:
-- **IoT Hardware**: ESP32-based real-time sensing (temperature, vibration, gas, power)
-- **Backend Services**: Scalable Flask API with MQTT ingestion and data storage
-- **Machine Learning**: Unsupervised anomaly detection and digital twin prediction
-- **Mobile Application**: Native Android app with real-time monitoring and AI insights
-
-## Core Capabilities
-### AI-Driven Anomaly Detection
-- Unsupervised ML models learn normal machine behavior
-- Detect unusual patterns without static thresholds
-- Machine-specific fine-tuning without full retraining
-
-### Autonomous Actions
-- Early alerts and risk scoring
-- Load control and safety shutdowns
-- Gas and thermal hazard response
+- **IoT Hardware**: ESP32 sensors streaming telemetry over MQTT
+- **Backend Services**: Flask REST API with PostgreSQL storage and ML inference
+- **Edge ML**: Quantized TensorFlow Lite model achieving 94% accuracy
+- **Live Dashboards & Mobile**: React dashboard with live alerts and a Kotlin app
     `
   },
   "MicroDet": {
     title: "MicroDet",
-    description: "Lightweight Drone-Based Object Detection",
-    tech: ["TinyGrad", "PyTorch", "DeepStream SDK", "TensorRT"],
+    description: "Edge Object Detection for Drones",
+    tech: ["Python", "PyTorch", "OpenCV", "CUDA", "TensorRT"],
     content: `
-# MicroDet – Lightweight Drone-Based Object Detection
-A lightweight, anchor-free object detection system built using MicroDet, optimized for aerial / drone imagery. Presented at NIDAR 2025.
+# MicroDet – Edge Object Detection for Drones
+An anchor-free person detector for drone imagery with a NanoDet-style backbone and YOLO-style heads. Presented at NIDAR 2025.
 
 ## Executive Summary
-MicroDet delivers efficient, anchor-free person detection for drone imagery with a practical train-validate-infer pipeline.
-It achieves 96% accuracy and enables real-time on-device inference using distributed computing.
+Optimized with DFL, QFL, GIoU losses, multi-scale strides, AMP, EMA, and NMS, achieving **96% mAP@0.5 and 30+ FPS at sub-1 GFLOP**. Outperformed a MobileNetV2-SSD baseline (~89% mAP) via TensorRT INT8 quantized edge deployment.
 
 ## Model Overview
-MicroDet is a one-stage, anchor-free detector designed for speed and efficiency (<1 GFLOP) using a NanoDet backbone with YOLO-style heads.
+MicroDet is a one-stage, anchor-free detector designed for speed and efficiency (<1 GFLOP) using a NanoDet-style backbone with YOLO-style heads.
 
 ### Architecture
-- **Backbone**: Lightweight CNN for feature extraction (NanoDet)
+- **Backbone**: Lightweight CNN for feature extraction (NanoDet-style)
 - **Neck**: Multi-scale feature aggregation
-- **Head**: Classification branch (Quality Focal Loss) & Regression branch (DFL)
+- **Head**: Classification branch (QFL) & Regression branch (DFL / GIoU losses)
 
 ## Tech Stack
 - **Language**: Python
 - **Framework**: PyTorch
 - **Vision**: OpenCV
-- **Model**: MicroDet
-- **Data Format**: COCO
-- **Hardware**: CUDA GPU
+- **Acceleration**: CUDA, TensorRT INT8
     `
   },
   "MiningLCA": {
@@ -167,57 +153,52 @@ Our solution leverages **AI and data-driven models** to:
   },
   "Archon": {
     title: "Archon",
-    description: "Security-hardened AUR package manager for Arch Linux",
-    tech: ["Rust", "eBPF (Aya)", "Bubblewrap", "libalpm"],
+    description: "Security-Hardened Cross-Distro Package Manager",
+    tech: ["Rust", "Bubblewrap", "Aya/eBPF", "Linux"],
     github: "https://github.com/ravindran-dev/archon",
     content: `
 # Archon
 
-> **Security-hardened AUR package manager for Arch Linux**
-> Resolves cross-source dependency graphs and sandboxes untrusted build scripts, detecting malicious PKGBUILD behavior via eBPF-based syscall monitoring with <5% build-time overhead.
+> **Security-Hardened Cross-Distro Package Manager**
+> Rust package manager resolving official repo and AUR dependencies via a unified dependency graph, sandboxing untrusted builds with Bubblewrap and Aya/eBPF syscall monitoring — validated by **171 tests catching 3 malicious attacks at <5% overhead**.
 
 ## Project Overview
-Archon is a package manager that unifies Arch's official repositories with the community-maintained AUR, while treating every AUR build script as untrusted by default. Instead of trusting arbitrary shell scripts fetched from the internet, Archon sandboxes the build process and watches it at the syscall level for signs of malicious behavior.
+Archon is a Rust package manager that resolves official repository and AUR dependencies via a unified dependency graph with version constraints, conflict and cycle detection, topological build ordering, and dry-run planning.
 
 ## Objectives
-* Resolve dependency graphs spanning both official repos (via libalpm) and the AUR
-* Sandbox untrusted PKGBUILD build scripts before they touch the host system
-* Detect malicious build-time behavior without relying on static analysis alone
-* Keep the security layer cheap enough for everyday package installs
+* Resolve official repo and AUR dependencies via a unified dependency graph
+* Implement version constraints, conflict and cycle detection, topological build ordering, and dry-run planning
+* Sandbox untrusted builds with Bubblewrap and Aya/eBPF syscall monitoring
+* Validate security guarantees with 171 automated tests at <5% overhead
 
 ## System Architecture
 ### High-Level Flow
 \`\`\`
 PKGBUILD (AUR)
       ↓
-Dependency Resolver (official repos + AUR, via libalpm)
+Unified Dependency Resolver (version constraints, cycle detection, topological order)
       ↓
 Bubblewrap Sandbox (isolated build environment)
       ↓
-eBPF Syscall Monitor (execve, openat, connect)
+Aya/eBPF Syscall Monitor (execve, openat, connect)
       ↓
 Verdict → Build Artifact / Blocked
 \`\`\`
 
 ## Core Capabilities
-### Cross-Source Dependency Resolution
-- Walks dependency graphs across official Arch repos and the AUR in a single pass
-- Uses libalpm bindings to stay consistent with pacman's own resolution semantics
+### Unified Dependency Resolution
+- Resolves official repo and AUR dependencies via a unified dependency graph
+- Implements version constraints, conflict and cycle detection, topological build ordering, and dry-run planning
 
-### Sandboxed Builds
-- Every AUR build runs inside a Bubblewrap namespace with restricted filesystem and network access
-- Prevents build scripts from touching the host system outside their build directory
-
-### eBPF-Based Syscall Monitoring
-- Uses Aya (Rust eBPF) to trace \`execve\`, \`openat\`, and \`connect\` syscalls during the build
-- Flags suspicious patterns (unexpected network calls, writes outside the build root, unexpected process spawns) in real time
-- Adds under 5% build-time overhead compared to an unsandboxed build
+### Sandboxed Builds & eBPF Monitoring
+- Sandboxes untrusted builds with Bubblewrap and Aya/eBPF syscall monitoring
+- Validated by **171 tests** catching **3 malicious attacks** at **<5% overhead**
 
 ## Tech Stack
 - **Language**: Rust
 - **Sandboxing**: Bubblewrap
-- **Observability**: eBPF via Aya
-- **Package Resolution**: libalpm
+- **Observability**: Aya/eBPF
+- **Platform**: Linux
     `
   },
   "AISoftSkill": {

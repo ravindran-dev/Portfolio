@@ -6,26 +6,22 @@ const skillsGroups = [
   {
     title: "Languages",
     items: [
+      { name: "C", value: 85 },
+      { name: "C++", value: 88 },
       { name: "Python", value: 95 },
-      { name: "TypeScript", value: 92 },
       { name: "JavaScript", value: 90 },
-      { name: "Go", value: 88 },
-      { name: "C / C++", value: 85 },
-      { name: "Rust", value: 82 },
-      { name: "CUDA", value: 84 },
-      { name: "SQL", value: 80 }
+      { name: "TypeScript", value: 92 },
+      { name: "SQL", value: 80 },
+      { name: "Rust", value: 85 }
     ]
   },
   {
     title: "ML / AI",
     items: [
       { name: "PyTorch", value: 94 },
-      { name: "TensorRT", value: 90 },
       { name: "TensorFlow Lite", value: 85 },
-      { name: "TinyGrad", value: 82 },
-      { name: "LangChain", value: 86 },
-      { name: "DeepStream SDK", value: 80 },
-      { name: "Sentence Transformers", value: 83 }
+      { name: "TensorRT", value: 90 },
+      { name: "LangChain", value: 86 }
     ]
   },
   {
@@ -33,11 +29,10 @@ const skillsGroups = [
     items: [
       { name: "Linux", value: 96 },
       { name: "Docker", value: 90 },
-      { name: "Git", value: 92 },
-      { name: "MQTT", value: 85 },
       { name: "Redis", value: 84 },
+      { name: "MQTT", value: 85 },
       { name: "WebSockets", value: 83 },
-      { name: "Nginx", value: 82 }
+      { name: "Git", value: 92 }
     ]
   },
   {
@@ -45,20 +40,18 @@ const skillsGroups = [
     items: [
       { name: "React.js", value: 90 },
       { name: "FastAPI", value: 87 },
-      { name: "Firebase", value: 86 },
-      { name: "Streamlit", value: 85 }
+      { name: "Streamlit", value: 85 },
+      { name: "Firebase", value: 86 }
     ]
   },
   {
     title: "Core Competencies",
     items: [
-      { name: "Computer Vision & Deep Learning", value: 95 },
+      { name: "AOSP", value: 80 },
+      { name: "Computer Vision", value: 95 },
       { name: "Edge Inference", value: 92 },
-      { name: "LLM Systems (RAG / Agents)", value: 88 },
-      { name: "GPU Optimization", value: 88 },
-      { name: "Distributed Systems", value: 85 },
-      { name: "Multithreading", value: 84 },
-      { name: "AOSP", value: 80 }
+      { name: "LLM Systems (RAG/Agents)", value: 88 },
+      { name: "Multithreading", value: 84 }
     ]
   }
 ];

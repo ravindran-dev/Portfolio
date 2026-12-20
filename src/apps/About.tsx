@@ -8,16 +8,16 @@ import {
 } from "react-icons/fi";
 import { TbDrone } from "react-icons/tb";
 
-const focusAreas = ["Edge AI", "Computer Vision", "Distributed Systems", "Backend Systems", "Rust", "LLMs"];
+const focusAreas = ["Edge AI", "Computer Vision", "LLM Systems (RAG/Agents)", "Linux", "Rust", "AOSP"];
 
 const experience = [
-  { role: "Object Detection Engineer", org: "CIT Drone Technology Team (NIDAR)", period: "Oct – Dec 2025" },
-  { role: "AI/ML Virtual Intern", org: "AICTE & EduSkills", period: "Apr – Jun 2025" },
-  { role: "Open Source Contributor", org: "AWS s2n-tls", period: "2024 – Present" },
+  { role: "Object Detection in Drones", org: "CIT Drone Technology Team (NIDAR)", period: "Oct 2025 – Dec 2025" },
+  { role: "Full-Stack Development (AI/ML Virtual Intern)", org: "AICTE & EduSkills", period: "Apr 2025 – Jun 2025" },
+  { role: "Open Source Contributor", org: "AWS s2n-tls", period: "C · TLS 1.3" },
 ];
 
 const highlights = [
-  { icon: FiAward, label: "2× National Hackathon Winner", bg: "bg-arch/10", fg: "text-arch", ring: "hover:border-arch/40" },
+  { icon: FiAward, label: "3× Hackathon Winner", bg: "bg-arch/10", fg: "text-arch", ring: "hover:border-arch/40" },
   { icon: FiCpu, label: "AI/ML Engineer", bg: "bg-ctp-mauve/10", fg: "text-ctp-mauve", ring: "hover:border-ctp-mauve/40" },
   { icon: FiZap, label: "Full Stack Developer", bg: "bg-ctp-yellow/10", fg: "text-ctp-yellow", ring: "hover:border-ctp-yellow/40" },
   { icon: TbDrone, label: "Drone AI Developer", bg: "bg-ctp-teal/10", fg: "text-ctp-teal", ring: "hover:border-ctp-teal/40" },
@@ -102,7 +102,7 @@ export default function About() {
             <div className="flex items-center gap-3 mt-5 pt-4 border-t border-white/10 w-full justify-center">
               <ActionBtn href="/assets/Resume%20(2).pdf" download icon={FiDownload} label="Download Resume" />
               <ActionBtn href="https://github.com/ravindran-dev" icon={FiGithub} label="GitHub" />
-              <ActionBtn href="https://www.linkedin.com/in/ravindran-s" icon={FiLinkedin} label="LinkedIn" />
+              <ActionBtn href="https://www.linkedin.com/in/ravindran-s-982702327" icon={FiLinkedin} label="LinkedIn" />
             </div>
           </div>
         </motion.div>

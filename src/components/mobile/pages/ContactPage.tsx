@@ -73,14 +73,14 @@ export default function ContactPage() {
             <span className="text-[#839493] text-[15px]">ravindran-dev</span>
           </a>
           
-          <a href="https://www.linkedin.com/in/ravindran-s" target="_blank" rel="noreferrer" className="flex items-center gap-4 p-4 active:bg-white/5 transition-colors">
+          <a href="https://www.linkedin.com/in/ravindran-s-982702327" target="_blank" rel="noreferrer" className="flex items-center gap-4 p-4 active:bg-white/5 transition-colors">
             <div className="w-8 h-8 rounded-lg bg-[#438fff]/20 flex items-center justify-center text-[#438fff]">
               <IoLogoLinkedin size={18} />
             </div>
             <div className="flex-1">
               <span className="text-white font-medium text-[16px]">LinkedIn</span>
             </div>
-            <span className="text-[#839493] text-[15px] truncate max-w-[120px]">/in/ravindran-s</span>
+            <span className="text-[#839493] text-[15px] truncate max-w-[150px]">/in/ravindran-s-982702327</span>
           </a>
         </div>
       </motion.div>

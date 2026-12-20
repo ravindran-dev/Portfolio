@@ -6,14 +6,13 @@ const skillGroups = [
   {
     name: "languages",
     skills: [
+      { name: "C", value: 85 },
+      { name: "C++", value: 88 },
       { name: "Python", value: 95 },
-      { name: "C_C++", value: 85 },
-      { name: "Go", value: 88 },
-      { name: "Rust", value: 82 },
-      { name: "TypeScript", value: 92 },
       { name: "JavaScript", value: 90 },
+      { name: "TypeScript", value: 92 },
       { name: "SQL", value: 80 },
-      { name: "CUDA", value: 84 },
+      { name: "Rust", value: 85 },
     ]
   },
   {
@@ -22,10 +21,7 @@ const skillGroups = [
       { name: "PyTorch", value: 94 },
       { name: "TensorFlow_Lite", value: 85 },
       { name: "TensorRT", value: 90 },
-      { name: "TinyGrad", value: 82 },
-      { name: "DeepStream_SDK", value: 80 },
       { name: "LangChain", value: 86 },
-      { name: "SentenceTransformers", value: 83 },
     ]
   },
   {
@@ -33,7 +29,6 @@ const skillGroups = [
     skills: [
       { name: "Linux", value: 96 },
       { name: "Docker", value: 90 },
-      { name: "Nginx", value: 82 },
       { name: "Redis", value: 84 },
       { name: "MQTT", value: 85 },
       { name: "WebSockets", value: 83 },
@@ -56,8 +51,6 @@ const skillGroups = [
       { name: "ComputerVision", value: 95 },
       { name: "EdgeInference", value: 92 },
       { name: "LLM_Systems_RAG_Agents", value: 88 },
-      { name: "DistributedSystems", value: 85 },
-      { name: "GPU_Optimization", value: 88 },
       { name: "Multithreading", value: 84 },
     ]
   }
